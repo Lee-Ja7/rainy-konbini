@@ -1,0 +1,10 @@
+const fs = require('fs');
+const path = require('path');
+const root = __dirname;
+const three = fs.readFileSync(path.join(root, 'build', 'three.min.js'), 'utf8');
+const scene = fs.readFileSync(path.join(root, 'src', 'scene.js'), 'utf8');
+const tpl = fs.readFileSync(path.join(root, 'src', 'template.html'), 'utf8');
+if (three.indexOf('</script') >= 0) throw new Error('three.min.js contains </script');
+const out = tpl.replace('/*__THREE__*/', () => three).replace('/*__SCENE__*/', () => scene);
+fs.writeFileSync(path.join(root, 'index.html'), out, 'utf8');
+console.log('built bytes=' + out.length);
